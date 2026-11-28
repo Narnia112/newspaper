@@ -3,11 +3,17 @@
 * Styles for Desktop View
 --------------------------------------------------------------
 */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
     margin: auto;
     text-align: center;
     background-color: var(--bg-color);
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 p {
@@ -156,11 +162,107 @@ footer {
     box-shadow: none;
 }
 
+/* --- Side-by-Side Sticky Layout --- */
+.content {
+    max-width: 1280px;
+    margin: 2rem auto 0;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+}
+
+.content > nav:first-of-type {
+    position: sticky;
+    top: 2rem;
+}
+
+/* Sticky sidebar wrapper */
+.team-photo-container {
+    position: sticky;
+    top: 2rem;
+    width: 100%;
+    margin: 0;
+}
+
+/* Exact image coordinate frame so % hotspots never squish or drift */
+.photo-stage {
+    position: relative;
+    display: block;
+    width: 100%;
+    line-height: 0;
+    border-radius: 12px;
+    overflow: visible;
+}
+
+.group-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 12px;
+}
+
+.overlay {
+    width: 125%;
+    height: auto;
+}
+
+/* Invisible hotspots — % coordinates match the photo-stage box */
+.person-hotspot {
+    position: absolute;
+    cursor: pointer;
+    z-index: 25;
+    pointer-events: auto;
+}
+
+/* 💡 The Info Box */
+.info-box {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 15px;
+    background-color: rgba(0, 0, 0, 0.85);
+    color: white;
+    white-space: nowrap;
+    line-height: 1.3;
+    border-radius: 5px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+    z-index: 30;
+}
+
+/* 🖱️ DESKTOP: Show the box on hover over the hotspot */
+.person-hotspot:hover .info-box {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.name {
+    color: var(--light-text-color);
+}
+
+.degree {
+    color: var(--light-text-color);
+}
+
+.subtitle {
+    display: none;
+}
+
 #about {
+    width: 100%;
     max-width: 600px;
-    margin: 0 auto;
+    margin: 0;
     text-align: left;
-    padding: 0 1rem;
+    padding: 0 0.5rem;
+}
+
+#about h1 {
+    margin-top: 0;
 }
 
 .margin-top-bottom {
@@ -174,72 +276,6 @@ hr.style-seven {
     border-color: var(--text-color);
     border-width: 1px 0 0 0;
     border-radius: 20px;
-}
-
-/* 🖼️ Main Container for Positioning */
-.team-photo-container {
-  position: relative;
-  width: 100vw;
-  max-width: 1000px;
-  margin: 0 auto;
-  margin-top: 20px !important;
-}
-
-/* make the image fill the container */
-.group-photo {
-  display: block;
-  width: 75%;
-  height: auto;
-  margin: 0 auto;
-  border-radius: 12px;
-}
-
-/* invisible hotspots — percentage positions are relative to the overlay */
-.person-hotspot {
-  position: absolute;
-  cursor: pointer;
-  z-index: 25;
-  pointer-events: auto; /* hotspot itself receives events */
-}
-
-/* 💡 The Info Box (Shared from previous solution) */
-.info-box {
-  position: absolute;
-  /* You can adjust where the box appears relative to the hotspot */
-  bottom: 100%; /* Place it above the hotspot */
-  left: 50%;
-  transform: translateX(-50%);
-  
-  /* Appearance */
-  padding: 10px 15px;
-  background-color: rgba(0, 0, 0, 0.85); 
-  color: white;
-  white-space: nowrap; /* Prevents text from wrapping */
-  border-radius: 5px;
-
-  /* Hidden by default */
-  opacity: 0;
-  pointer-events: none; /* Allows clicks to go through it when hidden */
-  transition: opacity 0.3s ease-in-out;
-  z-index: 20; /* Ensures the box is above everything else */
-}
-
-/* 🖱️ DESKTOP: Show the box on hover over the hotspot */
-.person-hotspot:hover .info-box {
-  opacity: 1;
-  pointer-events: auto; /* Allows interaction when visible */
-}
-
-.name{
-    color: var(--light-text-color);
-}
-
-.degree{
-    color: var(--light-text-color);
-}
-
-.subtitle {
-    display: none;
 }
 
 hr.style-eight {
