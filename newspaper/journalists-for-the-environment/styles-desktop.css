@@ -3,10 +3,17 @@
 * Styles for Desktop View
 --------------------------------------------------------------
 */
+* {
+    box-sizing: border-box;
+}
+
 body {
-    margin: auto;
-    text-align: center;
+    margin: 0;
+    padding: 0;
+    text-align: left;
     background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: "Comfortaa", sans-serif;
     overflow-x: hidden;
 }
 
@@ -14,14 +21,14 @@ p,
 li,
 q {
     font-family: "Comfortaa", sans-serif;
-    font-weight: 900;
+    font-weight: 400;
     font-size: 16px;
-    line-height: 2.25;
+    line-height: 1.75;
     color: var(--text-color);
 }
 
 li {
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     text-align: left;
 }
 
@@ -33,38 +40,179 @@ u {
 h1,
 h2,
 h3 {
-    font-family: "Tektur", cursive;
+    font-family: "Google Sans", sans-serif;
     font-weight: 700;
     color: var(--header-text-color);
+    margin-top: 0;
 }
 
 ol,
 ul {
-    padding-left: 0;
+    padding-left: 1.25rem;
+}
+
+a {
+    font-family: "Comfortaa", sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.6;
+    text-decoration: none;
+    color: var(--link-color);
+}
+
+/* --- Masthead & Editorial Layout --- */
+.site-header {
+    max-width: 1240px;
+    margin: 2rem auto 2rem;
+    padding: 1rem 1.5rem 1.25rem;
+    text-align: center;
+    border-top: 2px solid var(--intense-neutral-color);
+    border-bottom: 2px solid var(--intense-neutral-color);
 }
 
 .site-title {
-    font-size: 5vw;
-}
-
-footer {
-    background: linear-gradient(
-        to top,
-        var(--footer-bg-color) var(--footer-first-stop),
-        var(--footer-bg-color) var(--footer-second-stop),
-        var(--bg-color) var(--footer-third-stop)
-    );
-    padding: 10px;
-    margin-top: 22px;
-}
-
-.timer-background {
-    width: 75vw;
-    height: auto;
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
     margin: 0;
+}
+
+/* Left back-button nav + Sticky TOC + Article Column */
+.content {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: grid;
+    gap: 1.75rem;
+    align-items: start;
+}
+
+/* Back button nav (first <nav> inside .content) */
+.content > nav:first-of-type {
+    position: sticky;
+    top: 1.5rem;
+}
+
+/* Table of Contents Sidebar */
+.toc-nav,
+.content > nav:nth-of-type(2) {
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    background-color: color-mix(in srgb, var(--bg-color) 94%, var(--text-color));
+    border: 1px solid var(--intense-neutral-color);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.toc-nav h2,
+.content > nav:nth-of-type(2) h2 {
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--intense-neutral-color);
+}
+
+.toc-nav,
+.content > nav:nth-of-type(2) {
+    /* Tells browser scrollbars to respect dark/light mode */
+    color-scheme: light dark;
+    scrollbar-width: thin;
+    scrollbar-color: var(--intense-neutral-color) transparent;
+}
+
+/* Chrome, Edge, Safari, and Opera */
+.toc-nav::-webkit-scrollbar,
+.content > nav:nth-of-type(2)::-webkit-scrollbar {
+    width: 6px;
+}
+
+.toc-nav::-webkit-scrollbar-track,
+.content > nav:nth-of-type(2)::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.toc-nav::-webkit-scrollbar-thumb,
+.content > nav:nth-of-type(2)::-webkit-scrollbar-thumb {
+    background-color: var(--intense-neutral-color);
+    border-radius: 999px;
+}
+
+.toc-nav::-webkit-scrollbar-thumb:hover,
+.content > nav:nth-of-type(2)::-webkit-scrollbar-thumb:hover {
+    background-color: var(--neutral-color);
+}
+
+.navbox {
+    width: 100%;
+    margin: 0;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+}
+
+.navbox ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.fragment-holder {
+    text-align: left;
+    background-color: transparent;
+    border-bottom: 1px solid color-mix(in srgb, var(--intense-neutral-color) 55%, transparent);
+    border-radius: 0;
+    padding: 0.35rem 0.25rem;
+}
+
+.fragment-holder:last-child {
+    border-bottom: none;
+}
+
+.fragment {
+    display: block;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--text-color);
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.fragment:hover {
+    color: var(--link-color);
+    transform: translateX(3px);
+}
+
+/* Articles Column */
+.content > article {
+    grid-column: 4;
+    background-color: color-mix(in srgb, var(--bg-color) 95%, var(--text-color));
+    border: 1px solid var(--intense-neutral-color);
+    border-radius: 8px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.content > article h2 {
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--intense-neutral-color);
+}
+
+.content > article h3 {
+    font-size: 1.25rem;
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+/* --- Timer / Hero Banner --- */
+.timer-background {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    margin: 0 auto;
     text-align: center;
     position: relative;
-    display: inline-block;
+    display: block;
     border-radius: 10px;
     overflow: hidden;
 }
@@ -111,12 +259,13 @@ footer {
     width: auto;
 }
 
+/* --- Buttons --- */
 .btn {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.5rem 1rem;
-    border-radius: 10px;
+    padding: 0.55rem 0.9rem;
+    border-radius: 8px;
     border: none;
     text-decoration: none;
     font-weight: 600;
@@ -139,12 +288,12 @@ footer {
     display: inline-block;
     transform: translateX(0);
     transition: transform 180ms ease;
-    font-size: 1.1em;
+    font-size: 1.2em;
 }
 
 .btn:hover,
 .btn:focus {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
     opacity: 0.98;
 }
@@ -186,27 +335,23 @@ footer {
 
 hr.style-seven {
     overflow: visible;
-    height: 30px;
+    height: 18px;
     border-style: solid;
-    border-color: var(--text-color);
+    border-color: var(--intense-neutral-color);
     border-width: 1px 0 0 0;
-    border-radius: 20px;
-}
-
-.content {
-    margin: auto;
-    width: 75vw;
+    border-radius: 0;
+    margin: 0.75rem 0 1rem;
 }
 
 .authors {
     text-align: right;
-    font-size: 0.9em;
+    font-size: 0.88em;
     color: var(--unimportant-text-color);
+    margin-top: 1rem;
 }
 
 .img-photo {
-    border-radius: 12px;
-    
+    border-radius: 10px;
 }
 
 .block {
@@ -215,65 +360,51 @@ hr.style-seven {
 }
 
 .side-by-side {
-  display: flex;
-  align-items: center;     /* keeps image and text nicely aligned */
-  gap: 1rem;               /* space between image and text */
-  margin-top: 20px;
-  margin-bottom: 20px;
-  margin-left: auto;
-  margin-right: auto;
-  width: max-content;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 20px auto;
+    width: fit-content;
+    max-width: 100%;
 }
 
 .side-by-side img {
-  max-width: 50%;          /* keeps it from overrunning the layout */
-  height: auto;
+    max-width: 50%;
+    height: auto;
 }
 
 .lezanta {
-    width: 15vw;
-}
-
-a {
-    font-family: "Comfortaa", sans-serif;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--link-color);
+    max-width: 240px;
 }
 
 .end-box {
-    border-radius: 16px;
-    border-width: 8px;
-    border-color: var(--header-text-color);
-    width: 75vw;
-    border-style: double;
-    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--intense-neutral-color);
+    border-top: 3px solid var(--header-text-color);
+    padding: 1.25rem 1.5rem;
 }
 
-.fragment {
-    color: var(--text-color);
-}
-.fragment-holder {
-    text-align: left;
-    background-color: var(--intense-neutral-color);
-    border-radius: 8px;
-    padding: 8px;
-}
-
-.navbox {
-    width: 50vw;
-    margin: auto;
-    background-color: var(--neutral-color);
-    border-radius: 16px;
-    padding: 1px 22px;
-    margin-top: 12px;
-}
 .scroll-to-top-container {
     position: fixed;
-    top: 90vh;
-    left: 90vw;
+    bottom: 1.5rem;
+    right: 1.5rem;
 }
+
 .material-symbols-outlined {
     color: var(--text-color);
+}
+
+/* --- Full-Bleed Footer --- */
+.site-footer,
+footer {
+    width: 100%;
+    text-align: center;
+    background: linear-gradient(
+        to top,
+        var(--footer-bg-color) var(--footer-first-stop),
+        var(--footer-bg-color) var(--footer-second-stop),
+        var(--bg-color) var(--footer-third-stop)
+    );
+    padding: 2rem 1rem 1.5rem;
+    margin-top: 3rem;
 }
