@@ -38,6 +38,8 @@
             rel="apple-touch-icon"
             href="https://pspth.edu.gr/wp-content/uploads/2017/11/cropped-pspth-logo-180x180.png"
         >
+        <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
     </head>
 
     <body>
@@ -47,15 +49,14 @@
         </header>
 
         <main class="content">
-            <nav>
-                <a
-                    class="btn btn-learn"
-                    href="../home/"
-                    aria-label="Learn more about us"
-                >
-                    <span class="btn-arrow" aria-hidden="true">‹</span>
-                </a>
-            </nav>
+            <nav aria-label="Πλοήγηση">
+            <a class="btn"
+                href="../home/">
+                <span class="material-symbols-outlined"
+                    aria-hidden="true">arrow_back</span>
+                <span>Αρχική</span>
+            </a>
+        </nav>
             <nav class="toc-nav">
                 <details class="toc-drawer">
                 <summary class="toc-summary">Πίνακας Περιεχομένων</summary>
@@ -1514,18 +1515,15 @@
                     Φωτογραφικό Ρεπορτάζ: Τα ΠΣΠΘάκια ταξιδεύουν στον αγαπημένο
                     τους προορισμό!
                 </h2>
-                <div class="block">
-                    <article class="side-by-side">
-                        <img
-                            class="img-photo"
-                            src="../../assets/vol1-a/Αντίγραφο του ΠΣΠΘάκια, 1ο τεύχος (28).jpg"
-                        >
+                <div class="gallery">
                         <p class="lezanta">
                             Ο Κωνσταντίνος Νταλκίτσης επισκέφτηκε την... Κολωνία
                             της Γερμανίας
                         </p>
-                    </article>
-                    <article class="side-by-side">
+                        <img
+                            class="img-photo"
+                            src="../../assets/vol1-a/Αντίγραφο του ΠΣΠΘάκια, 1ο τεύχος (28).jpg"
+                        >
                         <p class="lezanta">
                             Ο Άλκης Ριντ ξεκουράζεται στη... Θάσο!
                         </p>
@@ -1533,18 +1531,14 @@
                             class="img-photo"
                             src="../../assets/vol1-a/Αντίγραφο του ΠΣΠΘάκια, 1ο τεύχος (29).jpg"
                         >
-                    </article>
-                    <article class="side-by-side">
-                        <img
-                            class="img-photo"
-                            src="../../assets/vol1-a/Αντίγραφο του ΠΣΠΘάκια, 1ο τεύχος (30).jpg"
-                        >
                         <p class="lezanta">
                             Η Ελένη Αντωνάκη εντυπωσιάστηκε από τη... Λουμπλιάνα
                             της Σλοβενίας
                         </p>
-                    </article>
-                    <article class="side-by-side">
+                        <img
+                            class="img-photo"
+                            src="../../assets/vol1-a/Αντίγραφο του ΠΣΠΘάκια, 1ο τεύχος (30).jpg"
+                        >
                         <p class="lezanta">
                             Η Μυρτώ Ασαμπάνογλου προτείνει τη... Σανγκάη της
                             Κίνας!
@@ -1553,17 +1547,14 @@
                             class="img-photo"
                             src="../../assets/vol1-a/Αντίγραφο του ΠΣΠΘάκια, 1ο τεύχος (32).jpg"
                         >
-                    </article>
-                    <article class="side-by-side">
-                        <img
-                            class="img-photo"
-                            src="../../assets/vol1-a/Αντίγραφο του ΠΣΠΘάκια, 1ο τεύχος (31).jpg"
-                        >
                         <p class="lezanta">
                             και η Ελεωνόρα Μάστορα αγναντεύει τα κάστρα της
                             αγαπημένης Θεσσαλονίκης.
                         </p>
-                    </article>
+                        <img
+                            class="img-photo"
+                            src="../../assets/vol1-a/Αντίγραφο του ΠΣΠΘάκια, 1ο τεύχος (31).jpg"
+                        >
                 </div>
             </article>
             <article class="normal" id="games">
@@ -1633,6 +1624,15 @@
                     Χρύσα, Αντωνάκη Ελένη, Ακριτίδου Παυλίνα, Ανδρόνη Αναστασία
                 </p>
             </article>
+            <div class="scroll-to-top-container">
+            <button type="button"
+                class="btn"
+                aria-label="Επιστροφή στην κορυφή"
+                onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+                <span class="material-symbols-outlined"
+                    aria-hidden="true">arrow_upward</span>
+            </button>
+        </div>
         </main>
 
         <footer class="site-footer">

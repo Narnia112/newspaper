@@ -27,6 +27,12 @@ q {
     color: var(--text-color);
 }
 
+.scroll-to-top-container {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+}
+
 li {
     margin-bottom: 14px;
     text-align: left;
@@ -84,6 +90,10 @@ a {
     grid-template-columns: auto 290px minmax(0, 1fr);
     gap: 1.75rem;
     align-items: start;
+}
+
+.toc-summary {
+    margin-bottom: 0.5rem;
 }
 
 /* Back button nav (first <nav> inside .content) */

@@ -37,6 +37,12 @@ u {
     text-align: left !important;
 }
 
+.scroll-to-top-container {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+}
+
 h1,
 h2,
 h3 {

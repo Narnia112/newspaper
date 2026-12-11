@@ -18,10 +18,9 @@
         >
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link
-            href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Tektur:wght@500&display=swap"
-            rel="stylesheet"
-        >
+        <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,GRAD@0,17..18,97;1,17..18,97&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Google+Sans:wght@500;700&display=swap"
+        rel="stylesheet" />
         <link
             rel="icon"
             href="https://pspth.edu.gr/wp-content/uploads/2017/11/cropped-pspth-logo-32x32.png"
@@ -36,6 +35,8 @@
             rel="apple-touch-icon"
             href="https://pspth.edu.gr/wp-content/uploads/2017/11/cropped-pspth-logo-180x180.png"
         >
+        <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
     </head>
 
     <body>
@@ -44,20 +45,19 @@
         </header>
 
         <main class="content">
-            <nav>
-                <a
-                    class="btn btn-learn"
-                    href="../home/"
-                    aria-label="Learn more about us"
-                >
-                    <span class="btn-arrow" aria-hidden="true">‹</span>
-                </a>
-            </nav>
+            <nav aria-label="Πλοήγηση">
+            <a class="btn"
+                href="../home/">
+                <span class="material-symbols-outlined"
+                    aria-hidden="true">arrow_back</span>
+                <span>Αρχική</span>
+            </a>
+        </nav>
 
             <div class="team-photo-container">
                 <div class="photo-stage">
                     <img
-                        src="../../assets/group-pic1.jpg"
+                        src="../../assets/group-pic2.png"
                         alt="Team Group Photo"
                         class="group-photo"
                     >
@@ -191,9 +191,9 @@
                             <p class="degree">β1</p>
                         </div>
                     </div>
-                    </div>-->
+                    </div>
                 </div>
-                <p class="subtitle">Πατήστε για να μάθετε ποιός είναι!</p>
+                <p class="subtitle">Πατήστε για να μάθετε ποιός είναι!</p>-->
             </div>
 
             <article id="about">
@@ -203,7 +203,7 @@
                     Τα ΠΣΠΘάκια αποτελούν τη φωνή των μαθητών σε έναν κόσμο που
                     αλλάζει γρηγορότερα απ’ όσο μπορούμε να αντιληφθούμε. Στο
                     δεύτερο τεύχος του περιοδικού, οι μαθητές και οι μαθήτριες
-                    του Α1 Γυμνασίου του Πειραματικού Σχολείου του Πανεπιστημίου
+                    του τότε Α1 Γυμνασίου του Πειραματικού Σχολείου του Πανεπιστημίου
                     Θεσσαλονίκης επιχειρούν να μιλήσουν, να αμφισβητήσουν, να
                     παρατηρήσουν και να φωτίσουν πτυχές του σύγχρονου κόσμου,
                     προτείνοντας δρόμους για ένα δικαιότερο, πιο ανθρώπινο και
@@ -269,6 +269,15 @@
                     Καλή ανάγνωση και καλώς ήρθατε στις σελίδες μας.
                 </p>
             </article>
+            <div class="scroll-to-top-container">
+            <button type="button"
+                class="btn"
+                aria-label="Επιστροφή στην κορυφή"
+                onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+                <span class="material-symbols-outlined"
+                    aria-hidden="true">arrow_upward</span>
+            </button>
+        </div>
         </main>
 
         <footer class="site-footer">

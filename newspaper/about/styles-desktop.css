@@ -16,7 +16,7 @@ body {
     overflow-x: clip;
 }
 
-p {
+p, a {
     font-family: "Comfortaa", sans-serif;
     font-weight: 400;
     font-size: 16px;
@@ -27,7 +27,7 @@ p {
 h1,
 h2,
 h3 {
-    font-family: "Tektur", cursive;
+    font-family: "Google Sans", cursive;
     font-weight: 700;
     color: var(--header-text-color);
 }
@@ -143,6 +143,12 @@ footer {
     outline-offset: 4px;
 }
 
+.scroll-to-top-container {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+}
+
 .btn.btn-ghost {
     background: transparent;
     color: var(--btn-color);
@@ -178,12 +184,11 @@ footer {
     top: 2rem;
 }
 
-/* Sticky sidebar wrapper */
 .team-photo-container {
     position: sticky;
     top: 2rem;
     width: 100%;
-    margin: 0;
+    margin: auto 0;
 }
 
 /* Exact image coordinate frame so % hotspots never squish or drift */
@@ -194,6 +199,7 @@ footer {
     line-height: 0;
     border-radius: 12px;
     overflow: visible;
+    margin-bottom: 1rem;
 }
 
 .group-photo {

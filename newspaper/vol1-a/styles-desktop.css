@@ -182,6 +182,10 @@ a {
     transform: translateX(3px);
 }
 
+.toc-summary {
+    margin-bottom: 0.5rem;
+}
+
 /* Articles Column */
 .content > article {
     grid-column: 3;
@@ -190,6 +194,12 @@ a {
     border-radius: 8px;
     padding: 1.75rem 2rem;
     margin-bottom: 1.5rem;
+}
+
+.scroll-to-top-container {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
 }
 
 .content > article h2 {

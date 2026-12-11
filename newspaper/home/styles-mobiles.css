@@ -320,6 +320,13 @@ footer q {
     line-height: 1.7;
 }
 
+.scroll-to-top-container {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 40;
+}
+
 /* --- Narrow phones --- */
 @media (max-width: 380px) {
     body {
@@ -384,3 +391,79 @@ footer q {
         animation-iteration-count: 1 !important;
     }
 }
+
+/* --- Magazine Cards --- */
+/*.issues-section {
+  margin: 2rem 0;
+}
+
+.issues-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.issue-card {
+  margin: 0;
+  padding: 0.75rem;
+  background-color: color-mix(in srgb, var(--bg-color) 92%, var(--text-color));
+  border: 1px solid var(--intense-neutral-color);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.issue-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--intense-neutral-color) 65%, transparent);
+}
+
+.issue-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.issue-title {
+  font-weight: 700;
+  color: var(--important-text-color, var(--text-color));
+  font-size: 0.95rem;
+}
+
+.issue-date {
+  font-size: 0.82rem;
+  color: var(--text-color);
+  opacity: 0.85;
+}
+
+.issue-card.is-latest {
+  border-color: var(--btn-color);
+}
+
+.issues-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.issue-card {
+  padding: 0.6rem;
+  border-radius: 10px;
+}
+
+.issue-card.is-latest {
+  grid-column: 1 / -1;
+}
+
+.issue-card.is-latest img {
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background-color: var(--bg-color);
+}*/

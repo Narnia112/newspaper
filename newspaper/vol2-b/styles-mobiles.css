@@ -128,6 +128,13 @@ a {
     outline-offset: 3px;
 }
 
+.scroll-to-top-container {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 40;
+}
+
 .toc-nav,
 .content > nav:nth-of-type(2) {
     position: sticky;
@@ -145,7 +152,7 @@ a {
 .toc-summary {
     list-style: none;
     cursor: pointer;
-    font-family: "Google Sans", "Tektur", sans-serif;
+    font-family: "Google Sans", sans-serif;
     font-weight: 700;
     font-size: 1rem;
     color: var(--header-text-color);
