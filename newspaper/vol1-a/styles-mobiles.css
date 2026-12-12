@@ -131,7 +131,7 @@ a {
 .toc-nav,
 .content > nav:nth-of-type(2) {
     position: sticky;
-    top: env(safe-area-inset-top);
+    top: 0;
     z-index: 30;
     margin-left: -0.9rem;
     margin-right: -0.9rem;
