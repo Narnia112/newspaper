@@ -19,7 +19,7 @@
         --footer-bg-color: #EAECEF;
         --important-text-color: #2962ff;
         --btn-color: #89ceff;
-        --link-color: #000000;
+        --link-color: #234f91;
         --unimportant-text-color: #888888;
         --neutral-color: #b8b8b8;
         --intense-neutral-color: #888888;
@@ -31,6 +31,8 @@
     --footer-third-stop: 100%;
 
     scroll-behavior: smooth;
+
+    -webkit-tap-highlight-color: transparent;
 
     .no-display {
         display: none;
