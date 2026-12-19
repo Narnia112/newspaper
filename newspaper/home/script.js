@@ -84,13 +84,13 @@ var x = setInterval(function () {
             " Λεπτά " +
             seconds +
             " Δευτερόλεπτα ";
-    } 
+    }
     if (distance < 0 && distance > FOUR_HOURS) {
         clearInterval(x);
         document.getElementById("timer").innerHTML =
             "Καλώς ήρθατε στο παζάρι μας!";
         document.getElementById("timer1").classList.add("no-display");
-    } else  if (distance < FOUR_HOURS) {
+    } else if (distance < FOUR_HOURS) {
         countDownDate = new Date("Dec 25, 2025 00:00:00").getTime();
         setInterval(x, 1000);
         document.getElementById("timer").innerHTML =

@@ -81,12 +81,10 @@ iframe {
 }
 
 footer {
-    background: linear-gradient(
-        to top,
-        var(--footer-bg-color) var(--footer-first-stop),
-        var(--footer-bg-color) var(--footer-second-stop),
-        var(--bg-color) var(--footer-third-stop)
-    );
+    background: linear-gradient(to top,
+            var(--footer-bg-color) var(--footer-first-stop),
+            var(--footer-bg-color) var(--footer-second-stop),
+            var(--bg-color) var(--footer-third-stop));
     padding: 10px;
     margin-top: 22px;
 }
@@ -117,20 +115,16 @@ footer {
     inset: 0;
     pointer-events: none;
     background:
-        linear-gradient(
-            to bottom,
+        linear-gradient(to bottom,
             var(--bg-color),
             transparent 20%,
             transparent 80%,
-            var(--bg-color)
-        ),
-        linear-gradient(
-            to right,
+            var(--bg-color)),
+        linear-gradient(to right,
             var(--bg-color),
             transparent 20%,
             transparent 80%,
-            var(--bg-color)
-        );
+            var(--bg-color));
 }
 
 .img-text {
