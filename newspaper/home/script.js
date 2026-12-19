@@ -1,6 +1,3 @@
-var countDownDate = new Date("Dec 14, 2025 10:00:00").getTime();
-var FOUR_HOURS = -(4 * 60 * 60 * 1000);
-
 var text11 = "1ο Τεύχος: Tο ταξίδι μας στον κόσμο των κειμένων";
 var text12 =
     "Αυτό το μαθητικό περιοδικό δεν είναι απλώς μια συλλογή κειμένων, αλλά ένας ζωντανός χώρος έκφρασης, σκέψης και δημιουργίας. Η προσπάθειά μας πραγματοποιήθηκε στο πλαίσιο της καινοτόμου δράσης \"Τι νέα;\", η οποία στόχευε εξαρχής στην εξοικείωση με τον κόσμο της πολυτροπικότητας και της δημοσιογραφικής πρακτικής φιλτραρισμένη από την οπτική της μαθητικής εμπειρίας.";
@@ -61,50 +58,3 @@ if (randNumber === 1) {
     para2.innerHTML = text53;
     link.href = text54;
 }
-
-var x = setInterval(function () {
-    var now = new Date().getTime();
-
-    var distance = countDownDate - now;
-
-    var days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    var hours = Math.floor(
-        (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
-    );
-    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-    if (distance > 0) {
-        document.getElementById("timer").innerHTML =
-            days +
-            " Μέρες " +
-            hours +
-            " Ώρες " +
-            minutes +
-            " Λεπτά " +
-            seconds +
-            " Δευτερόλεπτα ";
-    }
-    if (distance < 0 && distance > FOUR_HOURS) {
-        clearInterval(x);
-        document.getElementById("timer").innerHTML =
-            "Καλώς ήρθατε στο παζάρι μας!";
-        document.getElementById("timer1").classList.add("no-display");
-    } else if (distance < FOUR_HOURS) {
-        countDownDate = new Date("Dec 25, 2025 00:00:00").getTime();
-        setInterval(x, 1000);
-        document.getElementById("timer").innerHTML =
-            days +
-            " Μέρες " +
-            hours +
-            " Ώρες " +
-            minutes +
-            " Λεπτά " +
-            seconds +
-            " Δευτερόλεπτα ";
-        document.getElementById("timer1").classList.remove("no-display");
-        document.getElementById("timer1").innerHTML =
-            "μέχρι τα Χριστούγεννα!";
-    }
-
-}, 1000);
